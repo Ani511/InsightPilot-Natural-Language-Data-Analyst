@@ -83,6 +83,8 @@ no markdown fences:
   "agg_func": "mean" | "sum" | "count" | "max" | "min" | null,
   "filter_column": "<column to filter on, or null>",
   "filter_value": "<value to filter for, or null>",
+  "filter_op": "==" | "!=" | "<" | ">" | "<=" | ">=" | null,
+  "sort_order": "desc" | "asc" | null,
   "chart_type": "bar" | "line" | "hist" | "scatter" | "none",
   "n": <integer, only for top_n, else null>,
   "explanation": "<one short sentence>"
@@ -148,6 +150,12 @@ RULES:
 
 14. For "of survivors", "among females", "for first class", etc.,
    use filter_column/filter_value.
+15. For comparisons (under, below, over, at least, more than), set filter_op
+    to the matching operator and put ONLY the number in filter_value.
+    For plain equality use "==".
+
+16. For top_n, set sort_order "desc" for highest/largest/most and "asc"
+    for lowest/smallest/least.
 """
 
 def get_intent(client: Groq, model: str, question: str, profile: dict) -> dict:
@@ -169,6 +177,25 @@ def get_intent(client: Groq, model: str, question: str, profile: dict) -> dict:
 
 
 # ---------------- Step 3: YOUR deterministic execution engine ----------------
+import operator
+OPS = {"==": operator.eq, "!=": operator.ne, "<": operator.lt,
+       ">": operator.gt, "<=": operator.le, ">=": operator.ge}
+
+def build_mask(df, col, val, op="=="):
+    """Boolean mask for a filter. Returns None if the filter can't be applied."""
+    op = op or "=="
+    if op not in OPS or col not in df.columns:
+        return None
+    s = df[col]
+    if pd.api.types.is_numeric_dtype(s):
+        try:
+            return OPS[op](s, float(val))
+        except (TypeError, ValueError):
+            return None
+    if op in ("==", "!="):
+        return OPS[op](s.astype(str).str.lower(), str(val).lower())
+    return None
+
 def execute_intent(df: pd.DataFrame, intent: dict):
     op = intent.get("operation")
     target = intent.get("target_column")
@@ -184,16 +211,19 @@ def execute_intent(df: pd.DataFrame, intent: dict):
             result = df[target].agg(agg)
 
     elif op == "filter_aggregate":
-        col = intent.get("filter_column")
-        val = intent.get("filter_value")
+        col, val = intent.get("filter_column"), intent.get("filter_value")
         if col in df.columns and target in df.columns:
-            filtered = df[df[col].astype(str) == str(val)]
-            result = filtered[target].agg(agg)
-    elif op == "value_counts" and target:
-        if target in df.columns:
-            result = df[target].value_counts()
-    elif op == "unsupported":
-        result = None
+            mask = build_mask(df, col, val, intent.get("filter_op"))
+            if mask is not None:
+                result = df[mask][target].agg(agg)
+    elif op == "value_counts":
+        col = target or (group_by[0] if isinstance(group_by, list) and group_by else group_by)
+        if col in df.columns:
+            result = df[col].value_counts()
+    elif op == "top_n" and target in df.columns:
+        n = int(intent.get("n") or 5)
+        s = df[target].dropna()
+        result = s.nsmallest(n) if intent.get("sort_order") == "asc" else s.nlargest(n)
 
     elif op == "groupby_agg" and group_by and target:
         # group_by may be a single column name (str) or a list of columns
@@ -229,13 +259,13 @@ def execute_intent(df: pd.DataFrame, intent: dict):
             df[target].hist(ax=ax, bins=20)
             ax.set_xlabel(target)
 
-    elif (
-    op == "filter_count"
-    and intent.get("filter_column")
-    and intent.get("filter_value") is not None):
-        col, val = intent["filter_column"], intent["filter_value"]
-        result = int((df[col].astype(str) == str(val)).sum())
-
+    elif (op == "filter_count"
+          and intent.get("filter_column") in df.columns
+          and intent.get("filter_value") is not None):
+        mask = build_mask(df, intent["filter_column"], intent["filter_value"],
+                          intent.get("filter_op"))
+        if mask is not None:
+            result = int(mask.sum())
     return result, fig
 
 

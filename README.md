@@ -42,7 +42,7 @@ tagged easy / medium / hard, including unsupported and missing-column questions.
 | Operation accuracy | 98.4% |
 | Field accuracy | 98.2% |
 
-By dataset: Churn 97.7%, Housing 100%, Titanic 95.2%.
+By dataset: Churn 97.7% (44), Housing 100% (39), Titanic 95.2% (42).
 By difficulty: easy 100% (46), medium 95.5% (67), hard 100% (12).
 
 The 3 remaining failures (`eval_v2_final.json`): the model picked the `Ticket` column for "priciest tickets"; read
@@ -75,7 +75,9 @@ python run_eval.py --resume                                                   # 
 `run_eval.py` excludes API errors (rate limits) from accuracy, stops cleanly on the daily token limit, and merges
 results into `eval_results.json`.
 
-Datasets: [Titanic](https://www.kaggle.com/competitions/titanic), [Housing Prices](https://www.kaggle.com/datasets/yasserh/housing-prices-dataset), [Customer Churn](https://www.kaggle.com/datasets/muhammadshahidazeem/customer-churn-dataset)
+Datasets: Titanic (included), [Housing Prices](https://www.kaggle.com/datasets/yasserh/housing-prices-dataset)
+saved as `datasets/housing.csv`, [Customer Churn](https://www.kaggle.com/datasets/muhammadshahidazeem/customer-churn-dataset)
+saved as `datasets/churn.csv`.
 
 ## Project structure
 
@@ -94,3 +96,4 @@ eval_baseline_v0.json, eval_v1_fixed.json, eval_v2_final.json   result snapshots
 - Fixed set of operations; anything else is classified `unsupported`.
 - The model can still choose a wrong but existing column or map a missing concept to a real column;
   always check the displayed intent.
+- Evaluated on one model and three datasets; not yet compared against a plain text-to-SQL/pandas baseline.

@@ -37,7 +37,8 @@ tagged easy / medium / hard, including unsupported and missing-column questions.
 
 | Metric (gpt-oss-120b via Groq, temperature 0) | Result |
 |---|---|
-| Execution accuracy (v2, current) | **97.6%** (122/125) |
+| Execution accuracy, dev set (v2, current) | **97.6%** (122/125) |
+| Execution accuracy, held-out set (36 questions, written after the v2 design freeze, run once) | **100%** (36/36) |
 | Execution accuracy (v1, earlier engine, same 125 questions) | 85.6% |
 | Operation accuracy | 98.4% |
 | Field accuracy | 98.2% |
@@ -52,9 +53,7 @@ What changed from v1 to v2: filters now apply to every operation (v1 silently ig
 queries, producing wrong answers), multiple filters, `median`, explicit errors, and prompt rules for
 value_counts, single extrema and summary statistics.
 
-**Caveat:** the golden set was used during development (failures guided the fixes), so these are development-set
-numbers, not a held-out estimate. A held-out set is the next step. Latency is not reported because the free API tier
-rate-limited the runs.
+**Caveat:** the 125-question set was used during development (failures guided the fixes), so 97.6% is a development-set number. The 36-question held-out set was written after the design was frozen, run once, and not used for tuning; but it is small (95% confidence interval roughly 90-100%) and its author already knew the earlier failure modes, so it is not a fully blind test. Latency is not reported because the free API tier rate-limited the runs.
 
 ## Run it
 
@@ -86,12 +85,15 @@ core.py              engine: profiling, intent schema, get_intent, execute_inten
 app.py               Streamlit UI
 run_eval.py          golden-set evaluation harness
 validate_golden.py   runs every gold_code on the real data (no LLM)
-golden.jsonl         125 questions with expected intents and gold pandas code
-eval_baseline_v0.json, eval_v1_fixed.json, eval_v2_final.json   result snapshots
+golden.jsonl         125 development questions with expected intents and gold pandas code
+golden_heldout.jsonl 36 held-out questions (run once, not used for tuning)
+eval_baseline_v0.json, eval_v1_fixed.json, eval_v2_final.json, eval_heldout.json   result snapshots
 ```
 
 ## Limitations
 
 - One table at a time (no joins yet); filters are AND-only.
 - Fixed set of operations; anything else is classified `unsupported`.
-- Not yet compared against a plain text-to-SQL/pandas baseline.
+- The model can still choose a wrong but existing column or map a missing concept to a real column;
+  always check the displayed intent.
+- Evaluated on one model and three datasets; not yet compared against a plain text-to-SQL/pandas baseline.

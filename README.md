@@ -74,7 +74,7 @@ python run_eval.py --resume                                                   # 
 `run_eval.py` excludes API errors (rate limits) from accuracy, stops cleanly on the daily token limit, and merges
 results into `eval_results.json`.
 
-Datasets: Titanic (included), [Housing Prices](https://www.kaggle.com/datasets/yasserh/housing-prices-dataset)
+Datasets: [Titanic](https://www.kaggle.com/competitions/titanic) saved as `datasets/titanic.csv`, [Housing Prices](https://www.kaggle.com/datasets/yasserh/housing-prices-dataset)
 saved as `datasets/housing.csv`, [Customer Churn](https://www.kaggle.com/datasets/muhammadshahidazeem/customer-churn-dataset)
 saved as `datasets/churn.csv`.
 

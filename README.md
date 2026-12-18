@@ -94,6 +94,4 @@ eval_baseline_v0.json, eval_v1_fixed.json, eval_v2_final.json, eval_heldout.json
 
 - One table at a time (no joins yet); filters are AND-only.
 - Fixed set of operations; anything else is classified `unsupported`.
-- The model can still choose a wrong but existing column or map a missing concept to a real column;
-  always check the displayed intent.
-- Evaluated on one model and three datasets; not yet compared against a plain text-to-SQL/pandas baseline.
+- Not yet compared against a plain text-to-SQL/pandas baseline.

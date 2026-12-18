@@ -1,0 +1,1085 @@
+[
+  {
+    "id": "housing_h01",
+    "dataset": "housing",
+    "question": "avg price of houses that have hot water heating",
+    "difficulty": "medium",
+    "expected_op": "filter_aggregate",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 1.4519772000494413,
+    "got_op": "filter_aggregate",
+    "op_correct": true,
+    "fields_ok": 2,
+    "fields_total": 2,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "filter_aggregate",
+      "target_column": "price",
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": "mean",
+      "filters": [
+        {
+          "column": "hotwaterheating",
+          "op": "==",
+          "value": "yes"
+        }
+      ],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "none",
+      "explanation": "Average price of houses with hot water heating."
+    }
+  },
+  {
+    "id": "housing_h02",
+    "dataset": "housing",
+    "question": "how many houses come with 2 or more parking spots",
+    "difficulty": "medium",
+    "expected_op": "filter_count",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 1.0046273000189103,
+    "got_op": "filter_count",
+    "op_correct": true,
+    "fields_ok": 0,
+    "fields_total": 0,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "filter_count",
+      "target_column": null,
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": null,
+      "filters": [
+        {
+          "column": "parking",
+          "op": ">=",
+          "value": 2
+        }
+      ],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "none",
+      "explanation": "Count of houses with at least 2 parking spots"
+    }
+  },
+  {
+    "id": "housing_h03",
+    "dataset": "housing",
+    "question": "what is the highest number of stories?",
+    "difficulty": "easy",
+    "expected_op": "aggregate",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 0.803394400049001,
+    "got_op": "aggregate",
+    "op_correct": true,
+    "fields_ok": 2,
+    "fields_total": 2,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "aggregate",
+      "target_column": "stories",
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": "max",
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "none",
+      "explanation": "Maximum number of stories"
+    }
+  },
+  {
+    "id": "housing_h04",
+    "dataset": "housing",
+    "question": "total plot area across all the houses",
+    "difficulty": "easy",
+    "expected_op": "aggregate",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 0.6294842000352219,
+    "got_op": "aggregate",
+    "op_correct": true,
+    "fields_ok": 2,
+    "fields_total": 2,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "aggregate",
+      "target_column": "area",
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": "sum",
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "none",
+      "explanation": "Total plot area across all houses"
+    }
+  },
+  {
+    "id": "housing_h05",
+    "dataset": "housing",
+    "question": "show the price distribution for houses with a basement",
+    "difficulty": "medium",
+    "expected_op": "distribution",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 1.1781491999863647,
+    "got_op": "distribution",
+    "op_correct": true,
+    "fields_ok": 1,
+    "fields_total": 1,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "distribution",
+      "target_column": "price",
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": null,
+      "filters": [
+        {
+          "column": "basement",
+          "op": "==",
+          "value": "yes"
+        }
+      ],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "hist",
+      "explanation": "Histogram of price for houses with a basement"
+    }
+  },
+  {
+    "id": "housing_h06",
+    "dataset": "housing",
+    "question": "average bedrooms for each furnishing type",
+    "difficulty": "medium",
+    "expected_op": "groupby_agg",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 5.136634199996479,
+    "got_op": "groupby_agg",
+    "op_correct": true,
+    "fields_ok": 3,
+    "fields_total": 3,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "groupby_agg",
+      "target_column": "bedrooms",
+      "group_by_column": "furnishingstatus",
+      "second_column": null,
+      "agg_func": "mean",
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "bar",
+      "explanation": "Average number of bedrooms per furnishing status"
+    }
+  },
+  {
+    "id": "housing_h07",
+    "dataset": "housing",
+    "question": "5 biggest houses by area on a main road",
+    "difficulty": "hard",
+    "expected_op": "top_n",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 14.225276099983603,
+    "got_op": "top_n",
+    "op_correct": true,
+    "fields_ok": 1,
+    "fields_total": 1,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "top_n",
+      "target_column": "area",
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": null,
+      "filters": [
+        {
+          "column": "mainroad",
+          "op": "==",
+          "value": "yes"
+        }
+      ],
+      "sort_order": "desc",
+      "n": 5,
+      "chart_type": "bar",
+      "explanation": "Top 5 houses with largest area on a main road"
+    }
+  },
+  {
+    "id": "housing_h08",
+    "dataset": "housing",
+    "question": "are bathrooms and bedrooms correlated?",
+    "difficulty": "medium",
+    "expected_op": "correlation",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 13.090619700029492,
+    "got_op": "correlation",
+    "op_correct": true,
+    "fields_ok": 2,
+    "fields_total": 2,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "correlation",
+      "target_column": "bathrooms",
+      "group_by_column": null,
+      "second_column": "bedrooms",
+      "agg_func": null,
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "scatter",
+      "explanation": "Compute correlation between bathrooms and bedrooms."
+    }
+  },
+  {
+    "id": "housing_h09",
+    "dataset": "housing",
+    "question": "number of houses not in a preferred area",
+    "difficulty": "medium",
+    "expected_op": "filter_count",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 13.299979600007646,
+    "got_op": "filter_count",
+    "op_correct": true,
+    "fields_ok": 0,
+    "fields_total": 0,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "filter_count",
+      "target_column": null,
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": null,
+      "filters": [
+        {
+          "column": "prefarea",
+          "op": "==",
+          "value": "no"
+        }
+      ],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "none",
+      "explanation": "Count of houses where prefarea is no"
+    }
+  },
+  {
+    "id": "housing_h10",
+    "dataset": "housing",
+    "question": "mean price by bathrooms and air conditioning",
+    "difficulty": "medium",
+    "expected_op": "groupby_agg",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 12.27790859999368,
+    "got_op": "groupby_agg",
+    "op_correct": true,
+    "fields_ok": 2,
+    "fields_total": 2,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "groupby_agg",
+      "target_column": "price",
+      "group_by_column": [
+        "bathrooms",
+        "airconditioning"
+      ],
+      "second_column": null,
+      "agg_func": "mean",
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "bar",
+      "explanation": "Mean price for each combination of bathrooms and air conditioning"
+    }
+  },
+  {
+    "id": "housing_h11",
+    "dataset": "housing",
+    "question": "what is the standard deviation of price?",
+    "difficulty": "medium",
+    "expected_op": "aggregate",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 12.973173499980476,
+    "got_op": "aggregate",
+    "op_correct": true,
+    "fields_ok": 2,
+    "fields_total": 2,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "aggregate",
+      "target_column": "price",
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": "std",
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "none",
+      "explanation": "standard deviation of price"
+    }
+  },
+  {
+    "id": "housing_h12",
+    "dataset": "housing",
+    "question": "which neighbourhood is the most expensive?",
+    "difficulty": "medium",
+    "expected_op": "unsupported",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 12.142268900002819,
+    "got_op": "unsupported",
+    "op_correct": true,
+    "fields_ok": 0,
+    "fields_total": 0,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "unsupported",
+      "target_column": null,
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": null,
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "none",
+      "explanation": "Neighbourhood column not present"
+    }
+  },
+  {
+    "id": "churn_h01",
+    "dataset": "churn",
+    "question": "average days since last interaction",
+    "difficulty": "easy",
+    "expected_op": "aggregate",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 12.051487700024154,
+    "got_op": "aggregate",
+    "op_correct": true,
+    "fields_ok": 2,
+    "fields_total": 2,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "aggregate",
+      "target_column": "Last Interaction",
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": "mean",
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "none",
+      "explanation": "Mean of Last Interaction days"
+    }
+  },
+  {
+    "id": "churn_h02",
+    "dataset": "churn",
+    "question": "how many customers made 5 or more support calls",
+    "difficulty": "medium",
+    "expected_op": "filter_count",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 13.36318000004394,
+    "got_op": "filter_count",
+    "op_correct": true,
+    "fields_ok": 0,
+    "fields_total": 0,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "filter_count",
+      "target_column": null,
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": null,
+      "filters": [
+        {
+          "column": "Support Calls",
+          "op": ">=",
+          "value": 5
+        }
+      ],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "none",
+      "explanation": "Count of customers with at least 5 support calls"
+    }
+  },
+  {
+    "id": "churn_h03",
+    "dataset": "churn",
+    "question": "churn rate for premium subscribers",
+    "difficulty": "medium",
+    "expected_op": "aggregate",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 12.456373199995141,
+    "got_op": "filter_aggregate",
+    "op_correct": false,
+    "fields_ok": 0,
+    "fields_total": 0,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "filter_aggregate",
+      "target_column": "Churn",
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": "mean",
+      "filters": [
+        {
+          "column": "Subscription Type",
+          "op": "==",
+          "value": "Premium"
+        }
+      ],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "none",
+      "explanation": "Mean churn for premium subscribers"
+    }
+  },
+  {
+    "id": "churn_h04",
+    "dataset": "churn",
+    "question": "average spend by gender and contract length",
+    "difficulty": "medium",
+    "expected_op": "groupby_agg",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 11.321650199999567,
+    "got_op": "groupby_agg",
+    "op_correct": true,
+    "fields_ok": 2,
+    "fields_total": 2,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "groupby_agg",
+      "target_column": "Total Spend",
+      "group_by_column": [
+        "Gender",
+        "Contract Length"
+      ],
+      "second_column": null,
+      "agg_func": "mean",
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "bar",
+      "explanation": "Average total spend broken down by gender and contract length."
+    }
+  },
+  {
+    "id": "churn_h05",
+    "dataset": "churn",
+    "question": "3 highest payment delays among Basic subscribers",
+    "difficulty": "hard",
+    "expected_op": "top_n",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 13.290007400035392,
+    "got_op": "top_n",
+    "op_correct": true,
+    "fields_ok": 1,
+    "fields_total": 1,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "top_n",
+      "target_column": "Payment Delay",
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": null,
+      "filters": [
+        {
+          "column": "Subscription Type",
+          "op": "==",
+          "value": "Basic"
+        }
+      ],
+      "sort_order": "desc",
+      "n": 3,
+      "chart_type": "none",
+      "explanation": "Top 3 highest payment delays for Basic subscribers"
+    }
+  },
+  {
+    "id": "churn_h06",
+    "dataset": "churn",
+    "question": "median tenure",
+    "difficulty": "medium",
+    "expected_op": "aggregate",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 12.99011579999933,
+    "got_op": "aggregate",
+    "op_correct": true,
+    "fields_ok": 2,
+    "fields_total": 2,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "aggregate",
+      "target_column": "Tenure",
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": "median",
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "none",
+      "explanation": "Median tenure across all customers"
+    }
+  },
+  {
+    "id": "churn_h07",
+    "dataset": "churn",
+    "question": "how many customers have quarterly contracts?",
+    "difficulty": "easy",
+    "expected_op": "filter_count",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 11.963040000002366,
+    "got_op": "filter_count",
+    "op_correct": true,
+    "fields_ok": 0,
+    "fields_total": 0,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "filter_count",
+      "target_column": null,
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": null,
+      "filters": [
+        {
+          "column": "Contract Length",
+          "op": "==",
+          "value": "Quarterly"
+        }
+      ],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "none",
+      "explanation": "Count of customers with quarterly contracts"
+    }
+  },
+  {
+    "id": "churn_h08",
+    "dataset": "churn",
+    "question": "average age of churned customers on monthly contracts",
+    "difficulty": "hard",
+    "expected_op": "filter_aggregate",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 12.904462700011209,
+    "got_op": "filter_aggregate",
+    "op_correct": true,
+    "fields_ok": 0,
+    "fields_total": 0,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "filter_aggregate",
+      "target_column": "Age",
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": "mean",
+      "filters": [
+        {
+          "column": "Churn",
+          "op": "==",
+          "value": 1
+        },
+        {
+          "column": "Contract Length",
+          "op": "==",
+          "value": "Monthly"
+        }
+      ],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "none",
+      "explanation": "Mean age of churned customers on monthly contracts"
+    }
+  },
+  {
+    "id": "churn_h09",
+    "dataset": "churn",
+    "question": "histogram of usage frequency",
+    "difficulty": "easy",
+    "expected_op": "distribution",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 0.8806564999977127,
+    "got_op": "distribution",
+    "op_correct": true,
+    "fields_ok": 1,
+    "fields_total": 1,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "distribution",
+      "target_column": "Usage Frequency",
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": null,
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "hist",
+      "explanation": "Histogram of the Usage Frequency column"
+    }
+  },
+  {
+    "id": "churn_h10",
+    "dataset": "churn",
+    "question": "correlation between tenure and age",
+    "difficulty": "medium",
+    "expected_op": "correlation",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 13.85266579996096,
+    "got_op": "correlation",
+    "op_correct": true,
+    "fields_ok": 2,
+    "fields_total": 2,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "correlation",
+      "target_column": "Tenure",
+      "group_by_column": null,
+      "second_column": "Age",
+      "agg_func": null,
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "scatter",
+      "explanation": "Computes the correlation between Tenure and Age."
+    }
+  },
+  {
+    "id": "churn_h11",
+    "dataset": "churn",
+    "question": "count of customers per contract length",
+    "difficulty": "easy",
+    "expected_op": "value_counts",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 12.367943399993237,
+    "got_op": "value_counts",
+    "op_correct": true,
+    "fields_ok": 1,
+    "fields_total": 1,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "value_counts",
+      "target_column": "Contract Length",
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": null,
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "bar",
+      "explanation": "Count of customers for each contract length."
+    }
+  },
+  {
+    "id": "churn_h12",
+    "dataset": "churn",
+    "question": "what is the average customer satisfaction score?",
+    "difficulty": "medium",
+    "expected_op": "unsupported",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 12.13795109995408,
+    "got_op": "unsupported",
+    "op_correct": true,
+    "fields_ok": 0,
+    "fields_total": 0,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "unsupported",
+      "target_column": null,
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": null,
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "none",
+      "explanation": "No matching column for customer satisfaction score"
+    }
+  },
+  {
+    "id": "titanic_h01",
+    "dataset": "titanic",
+    "question": "how many passengers had a cabin recorded?",
+    "difficulty": "medium",
+    "expected_op": "aggregate",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 12.314480600005481,
+    "got_op": "aggregate",
+    "op_correct": true,
+    "fields_ok": 2,
+    "fields_total": 2,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "aggregate",
+      "target_column": "Cabin",
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": "count",
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "none",
+      "explanation": "Count of passengers with a recorded cabin."
+    }
+  },
+  {
+    "id": "titanic_h02",
+    "dataset": "titanic",
+    "question": "average fare of male passengers older than 30",
+    "difficulty": "hard",
+    "expected_op": "filter_aggregate",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 14.540213400032371,
+    "got_op": "filter_aggregate",
+    "op_correct": true,
+    "fields_ok": 0,
+    "fields_total": 0,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "filter_aggregate",
+      "target_column": "Fare",
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": "mean",
+      "filters": [
+        {
+          "column": "Sex",
+          "op": "==",
+          "value": "male"
+        },
+        {
+          "column": "Age",
+          "op": ">",
+          "value": 30
+        }
+      ],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "none",
+      "explanation": "Mean fare for male passengers older than 30"
+    }
+  },
+  {
+    "id": "titanic_h03",
+    "dataset": "titanic",
+    "question": "number of survivors",
+    "difficulty": "easy",
+    "expected_op": "filter_count",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 14.142106499988586,
+    "got_op": "filter_count",
+    "op_correct": true,
+    "fields_ok": 0,
+    "fields_total": 0,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "filter_count",
+      "target_column": null,
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": null,
+      "filters": [
+        {
+          "column": "Survived",
+          "op": "==",
+          "value": 1
+        }
+      ],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "none",
+      "explanation": "Count of passengers who survived"
+    }
+  },
+  {
+    "id": "titanic_h04",
+    "dataset": "titanic",
+    "question": "3 oldest first class passengers",
+    "difficulty": "hard",
+    "expected_op": "top_n",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 13.2759874999756,
+    "got_op": "top_n",
+    "op_correct": true,
+    "fields_ok": 1,
+    "fields_total": 1,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "top_n",
+      "target_column": "Age",
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": null,
+      "filters": [
+        {
+          "column": "Pclass",
+          "op": "==",
+          "value": 1
+        }
+      ],
+      "sort_order": "desc",
+      "n": 3,
+      "chart_type": "none",
+      "explanation": "Top 3 oldest passengers in first class"
+    }
+  },
+  {
+    "id": "titanic_h05",
+    "dataset": "titanic",
+    "question": "mean number of siblings aboard by class",
+    "difficulty": "medium",
+    "expected_op": "groupby_agg",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 13.986638800008222,
+    "got_op": "groupby_agg",
+    "op_correct": true,
+    "fields_ok": 3,
+    "fields_total": 3,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "groupby_agg",
+      "target_column": "SibSp",
+      "group_by_column": "Pclass",
+      "second_column": null,
+      "agg_func": "mean",
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "bar",
+      "explanation": "Mean number of siblings/spouses aboard for each passenger class."
+    }
+  },
+  {
+    "id": "titanic_h06",
+    "dataset": "titanic",
+    "question": "what's the most common ticket class?",
+    "difficulty": "easy",
+    "expected_op": "value_counts",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 13.572018800012302,
+    "got_op": "value_counts",
+    "op_correct": true,
+    "fields_ok": 1,
+    "fields_total": 1,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "value_counts",
+      "target_column": "Pclass",
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": null,
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "bar",
+      "explanation": "Counts of each ticket class to identify the most common"
+    }
+  },
+  {
+    "id": "titanic_h07",
+    "dataset": "titanic",
+    "question": "distribution of ages for women",
+    "difficulty": "medium",
+    "expected_op": "distribution",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 14.304459299950395,
+    "got_op": "distribution",
+    "op_correct": true,
+    "fields_ok": 1,
+    "fields_total": 1,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "distribution",
+      "target_column": "Age",
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": null,
+      "filters": [
+        {
+          "column": "Sex",
+          "op": "==",
+          "value": "female"
+        }
+      ],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "hist",
+      "explanation": "Histogram of Age for female passengers"
+    }
+  },
+  {
+    "id": "titanic_h08",
+    "dataset": "titanic",
+    "question": "is fare correlated with survival?",
+    "difficulty": "medium",
+    "expected_op": "correlation",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 12.904364099958912,
+    "got_op": "correlation",
+    "op_correct": true,
+    "fields_ok": 2,
+    "fields_total": 2,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "correlation",
+      "target_column": "Fare",
+      "group_by_column": null,
+      "second_column": "Survived",
+      "agg_func": null,
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "scatter",
+      "explanation": "calculates correlation between Fare and Survival"
+    }
+  },
+  {
+    "id": "titanic_h09",
+    "dataset": "titanic",
+    "question": "how many kids under 12 survived",
+    "difficulty": "hard",
+    "expected_op": "filter_count",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 13.388291999988724,
+    "got_op": "filter_count",
+    "op_correct": true,
+    "fields_ok": 0,
+    "fields_total": 0,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "filter_count",
+      "target_column": null,
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": null,
+      "filters": [
+        {
+          "column": "Age",
+          "op": "<",
+          "value": 12
+        },
+        {
+          "column": "Survived",
+          "op": "==",
+          "value": 1
+        }
+      ],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "none",
+      "explanation": "Count of passengers under 12 who survived."
+    }
+  },
+  {
+    "id": "titanic_h10",
+    "dataset": "titanic",
+    "question": "max age at each embarkation port",
+    "difficulty": "medium",
+    "expected_op": "groupby_agg",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 14.340479599952232,
+    "got_op": "groupby_agg",
+    "op_correct": true,
+    "fields_ok": 3,
+    "fields_total": 3,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "groupby_agg",
+      "target_column": "Age",
+      "group_by_column": "Embarked",
+      "second_column": null,
+      "agg_func": "max",
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "bar",
+      "explanation": "Maximum age per embarkation port"
+    }
+  },
+  {
+    "id": "titanic_h11",
+    "dataset": "titanic",
+    "question": "how many passengers were rescued by lifeboat 7?",
+    "difficulty": "medium",
+    "expected_op": "unsupported",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 0.8982910999911837,
+    "got_op": "unsupported",
+    "op_correct": true,
+    "fields_ok": 0,
+    "fields_total": 0,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "unsupported",
+      "target_column": null,
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": null,
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "none",
+      "explanation": "No lifeboat column in the dataset"
+    }
+  },
+  {
+    "id": "titanic_h12",
+    "dataset": "titanic",
+    "question": "what was the average ticket price?",
+    "difficulty": "easy",
+    "expected_op": "aggregate",
+    "config": "openai/gpt-oss-120b|42ecb2fb|None",
+    "latency_s": 12.956018100026995,
+    "got_op": "aggregate",
+    "op_correct": true,
+    "fields_ok": 2,
+    "fields_total": 2,
+    "exec_correct": true,
+    "exec_error": null,
+    "intent": {
+      "operation": "aggregate",
+      "target_column": "Fare",
+      "group_by_column": null,
+      "second_column": null,
+      "agg_func": "mean",
+      "filters": [],
+      "sort_order": null,
+      "n": null,
+      "chart_type": "none",
+      "explanation": "Average ticket price"
+    }
+  }
+]
